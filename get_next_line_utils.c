@@ -6,11 +6,11 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:26:23 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/09 12:08:48 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:32:23 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stddef.h>
+#include "get_next_line.h"
 
 size_t	len(const char *str)
 {
@@ -62,7 +62,7 @@ char	*join(char *str1, char *str2)
 	return (join);
 }
 
-char	*sub(char *str, size_t start, size_t len)
+char	*sub(char *str, size_t start, size_t length)
 {
 	char	*sub;
 	size_t	slen;
@@ -72,14 +72,14 @@ char	*sub(char *str, size_t start, size_t len)
 		return (NULL);
 	slen = len(str);
 	if (start >= slen)
-		len = 0;
-	else if (len > slen - start)
-		len = slen - start;
-	sub = malloc(len + 1);
+		length = 0;
+	else if (length > slen - start)
+		length = slen - start;
+	sub = malloc(length + 1);
 	if (!sub)
 		return (NULL);
 	s = 0;
-	while (s < len)
+	while (s < length)
 	{
 		sub[s] = str[s + start];
 		s++;
