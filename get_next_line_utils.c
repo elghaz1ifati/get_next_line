@@ -6,13 +6,13 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:26:23 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/09 11:53:18 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:08:48 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 
-size_t	ft_strlen(const char *str)
+size_t	len(const char *str)
 {
 	size_t	s;
 
@@ -36,7 +36,7 @@ char	*search(char *str, int c)
 	return (NULL);
 }
 
-char	*ft_strjoin(char *str1, char *str2)
+char	*join(char *str1, char *str2)
 {
 	char	*join;
 	size_t	s1;
@@ -44,7 +44,7 @@ char	*ft_strjoin(char *str1, char *str2)
 
 	s1 = 0;
 	s2 = 0;
-	join = malloc(ft_strlen(str1) + ft_strlen(str2) + 1);
+	join = malloc(len(str1) + len(str2) + 1);
 	if (!join)
 		return (NULL);
 	while (str1[s1])
@@ -62,7 +62,7 @@ char	*ft_strjoin(char *str1, char *str2)
 	return (join);
 }
 
-char	*ft_substr(char *str, size_t start, size_t len)
+char	*sub(char *str, size_t start, size_t len)
 {
 	char	*sub;
 	size_t	slen;
@@ -70,7 +70,7 @@ char	*ft_substr(char *str, size_t start, size_t len)
 
 	if (!str)
 		return (NULL);
-	slen = ft_strlen(str);
+	slen = len(str);
 	if (start >= slen)
 		len = 0;
 	else if (len > slen - start)
