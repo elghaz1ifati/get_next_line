@@ -17,6 +17,8 @@ size_t	len(const char *str)
 	size_t	s;
 
 	s = 0;
+	if (!str)
+		return (0);
 	while (str[s])
 		s++;
 	return (s);
@@ -27,6 +29,8 @@ char	*search(char *str, int c)
 	size_t	s;
 
 	s = 0;
+	if (!str)
+		return (NULL);
 	while (str[s])
 	{
 		if (str[s] == c)
@@ -47,7 +51,7 @@ char	*join(char *str1, char *str2)
 	join = malloc(len(str1) + len(str2) + 1);
 	if (!join)
 		return (NULL);
-	while (str1[s1])
+	while (str1 && str1[s1])
 	{
 		join[s1] = str1[s1];
 		s1++;

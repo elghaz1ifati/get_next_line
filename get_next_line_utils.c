@@ -6,7 +6,7 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:26:23 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/14 12:32:40 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:36:55 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ size_t	len(const char *str)
 	size_t	s;
 
 	if (!str)
-		return(NULL);
+		return (0);
 	s = 0;
 	while (str[s])
 		s++;
@@ -51,7 +51,7 @@ char	*join(char *str1, char *str2)
 	joined = malloc(len(str1) + len(str2) + 1);
 	if (!joined)
 		return (NULL);
-	while (!str1 && str1[s1])
+	while (str1 && str1[s1])
 	{
 		joined[s1] = str1[s1];
 		s1++;
