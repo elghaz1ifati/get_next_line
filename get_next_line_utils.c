@@ -6,7 +6,7 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:26:23 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/09 12:32:23 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:32:40 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,17 +16,21 @@ size_t	len(const char *str)
 {
 	size_t	s;
 
+	if (!str)
+		return(NULL);
 	s = 0;
 	while (str[s])
 		s++;
 	return (s);
 }
 
-char	*search(char *str, int c)
+char	*search_nl(char *str, int c)
 {
 	size_t	s;
 
 	s = 0;
+	if (!str)
+		return (NULL);
 	while (str[s])
 	{
 		if (str[s] == c)
@@ -38,33 +42,33 @@ char	*search(char *str, int c)
 
 char	*join(char *str1, char *str2)
 {
-	char	*join;
+	char	*joined;
 	size_t	s1;
 	size_t	s2;
 
 	s1 = 0;
 	s2 = 0;
-	join = malloc(len(str1) + len(str2) + 1);
-	if (!join)
+	joined = malloc(len(str1) + len(str2) + 1);
+	if (!joined)
 		return (NULL);
-	while (str1[s1])
+	while (!str1 && str1[s1])
 	{
-		join[s1] = str1[s1];
+		joined[s1] = str1[s1];
 		s1++;
 	}
 	while (str2[s2])
 	{
-		join[s1] = str2[s2];
+		joined[s1] = str2[s2];
 		s1++;
 		s2++;
 	}
-	join[s1] = '\0';
-	return (join);
+	joined[s1] = '\0';
+	return (joined);
 }
 
 char	*sub(char *str, size_t start, size_t length)
 {
-	char	*sub;
+	char	*substracted;
 	size_t	slen;
 	size_t	s;
 
@@ -75,15 +79,15 @@ char	*sub(char *str, size_t start, size_t length)
 		length = 0;
 	else if (length > slen - start)
 		length = slen - start;
-	sub = malloc(length + 1);
-	if (!sub)
+	substracted = malloc(length + 1);
+	if (!substracted)
 		return (NULL);
 	s = 0;
 	while (s < length)
 	{
-		sub[s] = str[s + start];
+		substracted[s] = str[s + start];
 		s++;
 	}
-	sub[s] = '\0';
-	return (sub);
+	substracted[s] = '\0';
+	return (substracted);
 }
