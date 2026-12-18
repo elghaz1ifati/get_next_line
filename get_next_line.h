@@ -6,7 +6,7 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 12:11:16 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/18 01:30:34 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/18 03:59:27 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,6 @@
 char	*get_next_line(int fd);
 size_t	ft_strlen(char *str);
 char	*ft_strchr(char *str, int c);
-char	*ft_strjoin(char *s1, char *s2);
+char	*ft_strjoin(char *str1, char *str2);
 
 #endif
