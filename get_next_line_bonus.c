@@ -6,109 +6,103 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 09:55:28 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/14 14:43:53 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/18 04:13:18 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-static char	*read_loop(int file_des, char *left_over, char *buffer)
+static char	*read_file(int fd, char *content)
 {
-	char	*temp;
-	ssize_t	bytes_read;
-
-	bytes_read = 1;
-	while (bytes_read > 0 && search(left_over, '\n') == NULL)
-	{
-		bytes_read = read(file_des, buffer, BUFFER_SIZE);
-		if (bytes_read < 0)
-		{
-			free(buffer);
-			free(left_over);
-			return (NULL);
-		}
-		buffer[bytes_read] = '\0';
-		temp = join(left_over, buffer);
-		free(left_over);
-		left_over = temp;
-		if (!left_over)
-		{
-			free(buffer);
-			return (NULL);
-		}
-	}
-	free(buffer);
-	return (left_over);
-}
-
-static char	*read_fill(int file_des, char *left_over)
-{
-	char	*buffer;
+	char		*buffer;
+	ssize_t		n;
 
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (!buffer)
-		return (NULL);
-	left_over = read_loop(file_des, left_over, buffer);
-	if (!left_over || left_over[0] == '\0')
+		return (free(content), NULL);
+	n = 1;
+	while (n > 0 && !ft_strchr(content, '\n'))
 	{
-		free(left_over);
-		return (NULL);
+		n = read(fd, buffer, BUFFER_SIZE);
+		if (n < 0)
+			return (free(buffer), free(content), NULL);
+		buffer[n] = '\0';
+		content = ft_strjoin(content, buffer);
+		if (!content)
+			return (free(buffer), NULL);
 	}
-	return (left_over);
+	free(buffer);
+	return (content);
 }
 
-static char	*extract(char *left_over)
+static char	*extract_line(char *content)
 {
-	char	*newline;
-	size_t	line_length;
+	char	*line;
+	size_t	count;
+	size_t	index;
 
-	newline = search(left_over, '\n');
-	if (newline)
-		line_length = (newline - left_over) + 1;
-	else
-		line_length = len(left_over);
-	return (sub(left_over, 0, line_length));
+	count = 0;
+	while (content[count] && content[count] != '\n')
+		count++;
+	if (content[count] == '\n')
+		count++;
+	line = malloc(count + 1);
+	if (!line)
+		return (NULL);
+	index = 0;
+	while (index < count)
+	{
+		line[index] = content[index];
+		index++;
+	}
+	line[index] = '\0';
+	return (line);
 }
 
-static char	*finish_line(char *left_over, char **line)
+static char	*get_rest(char *content)
 {
 	char	*rest;
+	size_t	counter;
+	size_t	index;
 
-	rest = sub(left_over, len(*line), len(left_over));
-	free(left_over);
+	counter = 0;
+	while (content[counter] && content[counter] != '\n')
+		counter++;
+	if (!content[counter])
+		return (free(content), NULL);
+	rest = malloc(ft_strlen(content) - counter);
 	if (!rest)
-	{
-		free(*line);
-		*line = NULL;
-		return (NULL);
-	}
-	if (rest[0] == '\0')
-	{
-		free(rest);
-		rest = NULL;
-	}
+		return (free(content), NULL);
+	counter++;
+	index = 0;
+	while (content[counter])
+		rest[index++] = content[counter++];
+	rest[index] = '\0';
+	free(content);
 	return (rest);
 }
 
-char	*get_next_line(int file_des)
+static char	*get_next_line(int fd)
 {
-	static char	*left_over[1024];
+	static char	*content[1024];
 	char		*line;
 
-	if (file_des < 0 || file_des >= 1024 || BUFFER_SIZE <= 0)
+	if (fd < 0 || fd >= 1024 || BUFFER_SIZE <= 0)
 		return (NULL);
-	left_over[file_des] = read_fill(file_des, left_over[file_des]);
-	if (!left_over[file_des])
-		return (NULL);
-	line = extract(left_over[file_des]);
-	if (!line)
+	content[fd] = read_file(fd, content[fd]);
+	if (!content[fd] || !content[fd][0])
 	{
-		free(left_over[file_des]);
-		left_over[file_des] = NULL;
+		free(content[fd]);
+		content[fd] = NULL;
 		return (NULL);
 	}
-	left_over[file_des] = finish_line(left_over[file_des], &line);
+	line = extract_line(content[fd]);
 	if (!line)
+	{
+		free(content[fd]);
+		content[fd] = NULL;
 		return (NULL);
+	}
+	content[fd] = get_rest(content[fd]);
 	return (line);
 }
