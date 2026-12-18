@@ -6,13 +6,13 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 12:51:01 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/09 12:51:20 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/18 03:50:34 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
-size_t	len(const char *str)
+size_t	ft_strlen(char *str)
 {
 	size_t	s;
 
@@ -24,7 +24,7 @@ size_t	len(const char *str)
 	return (s);
 }
 
-char	*search(char *str, int c)
+char	*ft_strchr(char *str, int c)
 {
 	size_t	s;
 
@@ -33,24 +33,24 @@ char	*search(char *str, int c)
 		return (NULL);
 	while (str[s])
 	{
-		if (str[s] == c)
+		if (str[s] == (char)c)
 			return (&str[s]);
 		s++;
 	}
 	return (NULL);
 }
 
-char	*join(char *str1, char *str2)
+char	*ft_strjoin(char *str1, char *str2)
 {
 	char	*join;
 	size_t	s1;
 	size_t	s2;
 
+	join = malloc((ft_strlen(str1) + ft_strlen(str2)) + 1);
+	if (!join)
+		return (free(str1), NULL);
 	s1 = 0;
 	s2 = 0;
-	join = malloc(len(str1) + len(str2) + 1);
-	if (!join)
-		return (NULL);
 	while (str1 && str1[s1])
 	{
 		join[s1] = str1[s1];
@@ -58,36 +58,10 @@ char	*join(char *str1, char *str2)
 	}
 	while (str2[s2])
 	{
-		join[s1] = str2[s2];
-		s1++;
+		join[s1 + s2] = str2[s2];
 		s2++;
 	}
-	join[s1] = '\0';
+	join[s1 + s2] = '\0';
+	free(str1);
 	return (join);
-}
-
-char	*sub(char *str, size_t start, size_t length)
-{
-	char	*sub;
-	size_t	slen;
-	size_t	s;
-
-	if (!str)
-		return (NULL);
-	slen = len(str);
-	if (start >= slen)
-		length = 0;
-	else if (length > slen - start)
-		length = slen - start;
-	sub = malloc(length + 1);
-	if (!sub)
-		return (NULL);
-	s = 0;
-	while (s < length)
-	{
-		sub[s] = str[s + start];
-		s++;
-	}
-	sub[s] = '\0';
-	return (sub);
 }
