@@ -6,7 +6,7 @@
 /*   By: fatel-gh <fatel-gh@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 09:55:19 by fatel-gh          #+#    #+#             */
-/*   Updated: 2026/12/18 04:12:48 by fatel-gh         ###   ########.fr       */
+/*   Updated: 2026/12/18 21:57:57 by fatel-gh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ static char	*get_rest(char *content)
 	return (rest);
 }
 
-static char	*get_next_line(int fd)
+char	*get_next_line(int fd)
 {
 	static char	*content;
 	char		*line;
